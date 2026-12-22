@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#301820">
+<title>CaloraDay · Nueva versión</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="gift.css">
+</head>
+<body>
+<main id="experience" aria-label="CaloraDay · Nueva versión">
+<section id="entry" class="scene entry" tabindex="-1" aria-label="Entrada">
+  <div class="snow" aria-hidden="true"></div>
+  <div class="entry-shell">
+    <form class="keypad-panel" autocomplete="off">
+      <h1>Please, enter your password</h1>
+      <div class="pin-indicator" aria-label="0 de 4 dígitos" aria-live="polite"><span></span><span></span><span></span><span></span></div>
+      <div class="key-grid">
+        <button type="button" data-digit="1">1</button><button type="button" data-digit="2">2</button><button type="button" data-digit="3">3</button>
+        <button type="button" data-digit="4">4</button><button type="button" data-digit="5">5</button><button type="button" data-digit="6">6</button>
+        <button type="button" data-digit="7">7</button><button type="button" data-digit="8">8</button><button type="button" data-digit="9">9</button>
+        <button type="button" class="key-small" id="clear-key" aria-label="Borrar último número">abc</button><button type="button" data-digit="0">0</button><button type="submit" class="key-small" aria-label="Confirmar código">OK</button>
+      </div>
+    </form>
+  </div>
+</section>
+<section id="box" class="scene box-scene" hidden tabindex="-1" aria-label="Caja de regalo">
+  <div class="table">
+    <div class="gift-box" data-gift="closed">
+      <div class="box-base" aria-hidden="true"></div>
+      <img class="paper" src="assets/Papelillo-blanco-tiras.webp" alt="">
+      <button type="button" class="gift-object gift-letter" data-destination="letter" disabled aria-label="Abrir la carta"><img src="assets/carta.webp" alt=""></button>
+      <button type="button" class="gift-object gift-music" data-destination="music" disabled aria-label="Abrir la música"><img src="assets/reproductor.webp" alt=""></button>
+      <button type="button" class="gift-object gift-album" data-destination="album" disabled aria-label="Ver los dibujos"><img src="assets/cuaderno.webp" alt=""></button>
+      <button type="button" class="gift-object gift-flowers" data-destination="flowers" disabled aria-label="Ver las flores"><img src="assets/flores.webp" alt=""></button>
+      <div class="box-lid" aria-hidden="true"></div>
+      <button type="button" class="ribbon-hit" aria-label="Desatar la cinta y abrir el regalo">
+        <i class="ribbon-piece ribbon-top"></i><i class="ribbon-piece ribbon-bottom"></i><i class="ribbon-piece ribbon-left"></i><i class="ribbon-piece ribbon-right"></i><i class="ribbon-piece ribbon-knot"></i>
+      </button>
+    </div>
+    <img class="joy joy-l" src="assets/joy-left.webp" alt="" aria-hidden="true">
+    <img class="joy joy-r" src="assets/joy-right.webp" alt="" aria-hidden="true">
+    <img class="chocolate" src="assets/chocolate.webp" alt="" aria-hidden="true">
+  </div>
+</section>
+<section id="letter" class="scene letter" hidden tabindex="-1" aria-label="Carta">
+  <div class="stardust" aria-hidden="true"></div><img class="letter-finished-art" loading="lazy" decoding="async" src="assets/figma-carta-final.svg" alt="" aria-hidden="true">
+  <button class="back" data-destination="box" type="button">Volver a la caja</button>
+  <div class="letter-stage" data-open="false">
+    <div class="envelope"><div class="envelope-back" aria-hidden="true"></div><div class="flap" aria-hidden="true"></div><div class="sheet" aria-hidden="true" inert tabindex="0"><p id="letter-text"></p></div><div class="envelope-front" aria-hidden="true"></div></div>
+    <button type="button" class="open-letter" aria-expanded="false" aria-label="Abrir sobre"><span>Abrir carta</span></button>
+    <p id="letter-status" class="letter-status" aria-live="polite">Toca el sobre.</p>
+  </div>
+</section>
+<section id="music" class="scene music" hidden tabindex="-1" aria-label="Música">
+  <button class="back" data-destination="box" type="button">Volver a la caja</button>
+  <div class="fabric" aria-hidden="true"></div>
+  <div class="note"><img src="assets/Nota-playlist.webp" alt=""><p>Pe, te hice una playlist.<br>Tiene canciones que me gustan<br>y me recuerdan a ti, y otras<br>que te gustan a ti. Sigue siendo<br>una persona con un gusto<br>tan único.</p></div>
+  <aside class="preview" aria-label="Reproductor original de YouTube">
+    <div class="player-holder"><div id="yt-player"></div><p class="player-placeholder" id="player-placeholder">Toca una canción para escucharla.</p></div>
+    <div class="player-status" id="player-status" aria-live="polite">Muestras de YouTube</div>
+    <a id="source-link" hidden target="_blank" rel="noopener noreferrer">Abrir canción en YouTube Music</a>
+  </aside>
+  <section class="playlist" aria-label="Cinco canciones de la playlist">
+    <ul id="track-list"></ul>
+    <a class="playlist-link" href="https://music.youtube.com/playlist?list=PLIt8aEIvsabU" target="_blank" rel="noopener noreferrer">¡Mira aquí!</a>
+  </section>
+  <img class="ipod" src="assets/reproductor.webp" alt="" aria-hidden="true">
+</section>
+<section id="album" class="scene album" hidden tabindex="-1" aria-label="Álbum de dibujos">
+  <button class="back" data-destination="box" type="button">Volver a la caja</button>
+  <div class="album-art"></div>
+  <div class="album-mobile"></div>
+</section>
+<section id="flowers" class="scene flowers" hidden tabindex="-1" aria-label="Flores">
+  <button class="back" data-destination="box" type="button">Volver a la caja</button>
+  <div class="flower-trigger" aria-hidden="true"></div><div class="bouquet"><img src="assets/tulipanes.svg" alt="Ramo de siete tulipanes rosados y burdeos"></div>
+  <p>Te hice estás flores, porque sé que te gustan p, y también significan lo lindo que te quiero, son igual de lindas que eso y que tú</p>
+</section>
+</main>
+<dialog id="pin-error" aria-labelledby="error-title">
+  <img src="assets/bun.webp" alt="Bun con cara de enojo">
+  <h2 id="error-title">Error 0210: contraseña incorrecta</h2>
+  <p>Inténtelo de nuevo</p>
+  <button id="close-error" type="button" autofocus>OK</button>
+</dialog>
+<script type="module" src="main.mjs"></script>
+<script type="module" src="gift.mjs"></script>
+</body>
+</html>
